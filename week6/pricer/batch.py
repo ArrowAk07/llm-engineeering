@@ -1,5 +1,5 @@
 import os
-from groq import Groq
+from openai import OpenAI
 from dotenv import load_dotenv
 from pathlib import Path
 import json
@@ -7,9 +7,10 @@ import pickle
 from tqdm.notebook import tqdm
 
 load_dotenv(override=True)
-groq = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+gemini_api_key = os.getenv('GEMINI_API_KEY')
+gemini = OpenAI(base_url="https://generativelanguage.googleapis.com/v1beta/openai/", api_key=gemini_api_key)
 
-MODEL = "openai/gpt-oss-20b"
+MODEL = "gemini/gemini-3.5-flash-lite"
 BATCHES_FOLDER = "batches"
 OUTPUT_FOLDER = "output"
 state = Path("batches.pkl")
@@ -73,7 +74,7 @@ class Batch:
         self.file_id = response.id
 
     def submit_batch(self):
-        response = groq.batches.create(
+        response = gemini.batches.create(
             completion_window="24h",
             endpoint="/v1/chat/completions",
             input_file_id=self.file_id,
@@ -81,7 +82,7 @@ class Batch:
         self.batch_id = response.id
 
     def is_ready(self):
-        response = groq.batches.retrieve(self.batch_id)
+        response = gemini.batches.retrieve(self.batch_id)
         status = response.status
         if status == "completed":
             self.output_file_id = response.output_file_id
@@ -89,7 +90,7 @@ class Batch:
 
     def fetch_output(self):
         output_file = str(self.output / self.filename)
-        response = groq.files.content(self.output_file_id)
+        response = gemini.files.content(self.output_file_id)
         response.write_to_file(output_file)
 
     def apply_output(self):
