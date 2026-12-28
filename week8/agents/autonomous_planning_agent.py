@@ -11,8 +11,7 @@ import json
 class AutonomousPlanningAgent(Agent):
     name = "Autonomous Planning Agent"
     color = Agent.GREEN
-    MODEL = "gpt-5.1"
-
+    MODEL = "gemini-3.8-flash"
     def __init__(self, collection):
         """
         Create instances of the 3 Agents that this planner coordinates across
