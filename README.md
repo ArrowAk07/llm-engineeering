@@ -36,6 +36,6 @@ If a notebook can't find your kernel or provider configuration, start with the [
 - [Weeks 6–8](week6/) follow the pricing capstone from baselines through [fine-tuning](week7/) and [agent orchestration](week8/).
 - [`pyproject.toml`](pyproject.toml) declares the dependencies, and [`uv.lock`](uv.lock) records the resolved environment.
 
-## License
+## Third-party notices
 
-[MIT](LICENSE)
+[Third-party notices](THIRD_PARTY_NOTICES.md)
